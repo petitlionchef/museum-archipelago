@@ -6,9 +6,13 @@ import {readFileSync} from 'node:fs';
 const pages=museumSourceGroups.flatMap(m=>m.pages);
 const citedIds=new Set(materials.flatMap(m=>[...m.quotes,...m.pictures].map(e=>e.page)));
 assert.equal(museumSourceGroups.length,5);
-assert.equal(websiteAcademicReferences.length,2);
+assert.equal(websiteAcademicReferences.length,4);
 assert(websiteAcademicReferences.some(r=>r.startsWith('Dahlberg,')));
 assert(websiteAcademicReferences.some(r=>r.startsWith('Luttrell,')));
+assert(websiteAcademicReferences.some(r=>r.startsWith('Mac Naughton, G. (2005).')&&r.includes('10.4324/9780203465332')));
+assert(websiteAcademicReferences.some(r=>r.startsWith('Moss, P. (2018).')&&r.includes('10.4324/9781315265247')));
+assert.equal(pages.find(p=>p.id==='MKM-01').title,'Home page');
+assert.equal(records['MKM-01'].title,'Homepage (hero + \"Play Matters!\")','internal record title is unchanged');
 assert.equal(new Set(pages.map(p=>p.url.replace(/\/$/,''))).size,pages.length,'one entry per webpage');
 for(const id of citedIds){
  assert(records[id],id+' exists');

@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {readingGuideContext,renderReadingGuide} from '../dist/map/reading-guide.js';
 import {routes} from '../dist/map/findings.js';
@@ -28,3 +29,19 @@ assert.equal((html.match(/aria-current="location"/g)||[]).length,1);
 assert.equal((html.match(/class="reading-guide-picture"/g)||[]).length,6);
 assert.match(html,/Replay the light-guided tour/);
 console.log('Reading-guide checks passed: research start, all four routes and their stop boundaries, 21 material contexts, Discussion, reflection, and illustrated map.');
+
+const ui=readFileSync(new URL('../dist/map/ui.js',import.meta.url),'utf8');
+const about=ui.slice(ui.indexOf('function renderAbout(){'),ui.indexOf('function renderResearcher(){'));
+const headings=['Why these materials?','Understanding images of the child','Research questions','Research design','Materials and analysis'];
+for(let i=1;i<headings.length;i++)assert(about.indexOf(headings[i])>about.indexOf(headings[i-1]),'About heading order');
+assert(about.includes('Conceptions of childhood are historically and culturally situated'));
+assert(about.includes('“Images of the child” does not refer only to photographs'));
+assert(about.includes('Luttrell (2020) approaches children as active interpreters and creators of culture'));
+assert(!about.includes('Within this framework'));
+assert(about.includes("button('researcher','Continue · Meet Vanessa · Positionality',true)"));
+console.log('About conceptual background passed: three approved passages, heading order, and unchanged next step.');
+
+assert(about.includes('discourse, power/knowledge, and the processes of normalization and exclusion'));
+assert(about.includes('whose accounts carry authority'));
+assert(!about.includes('introduced in Chapter 1'));
+console.log('About framework passed: concepts named and related to the reading, no missing Chapter 1 reference.');

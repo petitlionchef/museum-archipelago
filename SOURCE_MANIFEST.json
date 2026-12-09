@@ -1,5 +1,15 @@
 {
-  "source_commit": "d3bb56c6e1d72bc505f256facfb77f11b6a5de7a",
+  "base_commit": "d3bb56c6e1d72bc505f256facfb77f11b6a5de7a",
+  "base_snapshot": "Museum_Archipelago_References_Update_2026-12-09.zip",
+  "snapshot": "About conceptual background and Foucauldian framework; four academic references",
+  "deployed": false,
+  "changed_files": [
+    "dist/map/ui.js",
+    "dist/map/reading-content.js",
+    "dist/map/references.js",
+    "tools/check-references.mjs",
+    "tools/check-reading-guide.mjs"
+  ],
   "files": {
     ".gitignore": "4b02f6e7764d6e1ebe6475336e3cd6dd1706d3b130facd23d07799b94efec46a",
     ".openai/hosting.json": "c7f8b991227c4f2c51edbb1ac8b17f80596b743f41da26fada0d63dae7e22d30",
@@ -46,7 +56,7 @@
     "dist/map/materials/originals/WCM_A03_family-access-membership_2026-11-12.jpg": "f9555e784ef4953b7950ffee4859ce4ac6ce2768cd25739f3f0559c175284395",
     "dist/map/navigation.js": "0dfc5c1ca49e10dc4601e301ddf7519497d7f581d51e413b6b8b750628d73688",
     "dist/map/playful-sea.js": "09ee6b72c4aeb524efea2a13944b6950e94b5829053c73a8fde1667159132df6",
-    "dist/map/reading-content.js": "4008556c2b8bbd8808f5c5b2560c9ceaecce23da5be8740466c20e236664e533",
+    "dist/map/reading-content.js": "c08112ce77ac586cd8bd7194128a2ed39c17c9e0b59b3befc6ff57d0af195827",
     "dist/map/reading-guide.js": "c4f3dc522962bc146a2ac1f4595065df3cf2e60766b8d573203fffa7266c1dd2",
     "dist/map/reading-guides.glb": "a94ae300f6fc733e4ddc4a26938cae03c330adf65c22ba11aa8d7a8d4f50f6b3",
     "dist/map/records.js": "42441bdd467e96d133b7de1091518b96c554b9e7944be40ecb37b8570980434a",
@@ -59,8 +69,8 @@
     "dist/map/rowing-boat.glb": "7332ef0205a25b2a7f31381dd32b3f34c5c73938e5b30f3efe65b1983ec3c5ea",
     "dist/map/scenery.js": "4c36084270c6bf9c2333b8afec451b589673f540817526de251311a0d15dfd03",
     "dist/map/stepping-stones-island.glb": "23f36472da720545a9914e393da0e4cdcfc1c9974897ebc040a7818bdfb0df8b",
-    "dist/map/style.css": "06f2083d1d1a51f1b509e24ecbd947a7a8c095e3b9adcf0612753352ed023de6",
-    "dist/map/ui.js": "7bf395fbe5d36e804ce1d7e373073e788b5ee43458c1eb2b404b45d82b214170",
+    "dist/map/style.css": "6d176accd09e7ce231f9d8555331402e28ecfb731f61b7fa8145cdf449280593",
+    "dist/map/ui.js": "43d1a10da28e09a6a235a0fec482fbad995f506fad8d0420bac6248ee3308ac6",
     "dist/map/vanessa-avatar.png": "f45e461cbe3a258d2a8078cd4b1e1cd8e4ae57f5ffe21a278d5c889ea24051ca",
     "dist/map/westchester-island.glb": "1bb25ee1b793c07d677dac9d8defbe350c56700856ed5c909b0c911693c3c0a3",
     "dist/model.html": "92c55c1607de4a3732e6203b1cae5b236368a9946898514cdd4ba4b6843bc6a2",
@@ -78,14 +88,16 @@
     "tools/check-explorer-greeting.mjs": "91b27dc6cac3b18e68cbb07783e32b4174ab202cccaf3a54193b4bd95820fff4",
     "tools/check-flag-layout.mjs": "471d01f51c1ca11890ba7e6ffb2363de2a770ffff8718e2937f3efd74cbd8c3f",
     "tools/check-focus-emphasis.mjs": "efd8298b0bdb28ea915c36b752e7491eb7997ad9066aa34d247ba4c1439bf15c",
-    "tools/check-page-top.mjs": "2e19e57a5363260814deb2a450f266cd2430e3ac493f31dc44bb9d5a5c66e13f",
+    "tools/check-page-top.mjs": "e886a1e731000083fb2427d6ca336eaf15d602d17c24aa6140a0097675af30ce",
     "tools/check-playful-sea.mjs": "fcd63b72725a4f741908c8f959626ae31e77c985c76616bb90c348308b2582b4",
-    "tools/check-reading-guide.mjs": "7919eda990829cc6b91dda2f6c7c0ac36259a43ae1e75217ddcabfbca02e2318",
+    "tools/check-reading-guide.mjs": "9fbaf53a1ccd04e754776a363f8f32550b498a86aa171f6548915bacc2e610cc",
     "tools/check-reading-routes.mjs": "40abc3d664ae37707c4d48e0b4df443a3f354db449fd5311f09d677eac79ff79",
     "tools/check-reflection-pages.mjs": "19e7eec1253214d37d286ec081494509c38b30ee91e7e7b795f7165e97950e24",
     "tools/check-route-emphasis.mjs": "64cda25308e61a8498a417587c81cfebe07121a6a248d17c8727ec378a138ab7",
     "tools/check-route-resume.mjs": "24b56df1ca5f563cc3bf65ae7bbcc3a9c669ff6861af510534ccf00f13c426e2",
     "tools/export-map-boat.py": "29d02c5a55fb369c1b4cbf1eca2bce87749a018026d31130793b5f59c52d44c5",
+    "dist/map/references.js": "ca421fcc5396967f1d77b0bdef60e534ac93cffe87cd6d7c131ccad0506a7f2e",
+    "tools/check-references.mjs": "89c0267c82b44a61403d78b76ff6d48ed7ab9bc6c27d96edb216444942d57dfa",
     "source-assets/Vanessa.blend": "32e22830e129857d1896e3f4d9d741d9e17a49e861bfc625e71b628419c254c6"
   }
 }

@@ -12,7 +12,7 @@ export const museumSourceGroups = museums.map(museum => {
    const record = records[evidence.page];
    if (!record || !record.id.startsWith(museum.key + '-')) continue;
    const key = record.url.replace(/\/$/, '');
-   if (!pages.has(key)) pages.set(key, {id:record.id, title:record.title, url:record.url, textDate:null, screenshotDates:new Set(), materials:new Set()});
+   if (!pages.has(key)) pages.set(key, {id:record.id, title:record.id==='MKM-01'?'Home page':record.title, url:record.url, textDate:null, screenshotDates:new Set(), materials:new Set()});
    const page = pages.get(key);
    if (material.quotes.includes(evidence)) page.textDate = /^(MKM|CCM)-/.test(record.id) ? '2026-11-08' : '2026-11-12';
    else if (evidence.date) page.screenshotDates.add(evidence.date);

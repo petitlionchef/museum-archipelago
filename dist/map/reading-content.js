@@ -146,6 +146,8 @@ export const discussionText = {
 export const academicReferences = [
   "Dahlberg, G., Moss, P., & Pence, A. (2013). Beyond quality in early childhood education and care: Languages of evaluation (Classic ed.). Routledge. https://doi.org/10.4324/9780203371114",
   "Luttrell, W. (2020). Children framing childhoods: Working-class kids’ visions of care. Policy Press. https://doi.org/10.1332/policypress/9781447352853.001.0001",
+  "Mac Naughton, G. (2005). Doing Foucault in early childhood studies: Applying poststructural ideas. Routledge. https://doi.org/10.4324/9780203465332",
+  "Moss, P. (2018). Alternative narratives in early childhood: An introduction for students and practitioners. Routledge. https://doi.org/10.4324/9781315265247",
   "Stepping Stones Museum for Children. (n.d.). Stepping Stones Village. Retrieved November 12, 2026, from https://www.steppingstonesmuseum.org/experience/stepping-stones-learning-village"
 ];
 export const citedPages = {

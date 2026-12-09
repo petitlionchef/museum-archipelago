@@ -34,10 +34,18 @@
 - Guide 閱讀地圖保留目前選項，不把它改成強制單一路徑。
 - 反思桌八頁、原 v3 儲存鍵、印章保留、回第一張、分頁與已核對文字維持。未清除使用者線上印章。
 - 其他介面文案仍有 draft，不能把功能完成等同文字全數定稿。
-- About 的 images of the child 定義尚未新增。
+- About 定義、Luttrell 段、機構語言說明、Foucauldian 概念與閱讀方式已加入；綜合書目四筆。
 - Let／let：使用者回報當前官網及編碼表單獨引句大寫、完稿嵌入句小寫；11/14 原始擷取檔仍未核對，不自行統一。
 - 完稿 82 筆文字／137 張截圖；清冊 83 頁／128 張；單位及差額仍待核對，不強行改成一致。
 - Caring Person 關閉後停船舊回報保留觀察。
 - Safari、Firefox、手機及本輪完整鍵盤／螢幕閱讀器未測；切換背景分頁未實際驗證。
 
 請回報重現步驟、目前行為、建議與是否涉及改寫文字。勿清除 Vanessa 線上瀏覽器的章。
+
+## 追加：綜合 References 更新
+
+此包在 d3bb56c 之後新增全站 References and Sources；細節與測試見 REFERENCES_DEPLOY_HANDOFF.md。共 13 支檢查通過；未部署、未做本輪瀏覽器視覺驗證。原有 about 定義、清冊差額等狀態維持。
+
+## 最新快照狀態
+
+此包新增 About 概念與框架說明、Moss 與 Mac Naughton 書目，學術來源現為四筆；舊段落的兩筆／三筆記錄是先前版本。Marbles 顯示 Home page。此快照尚未提交或部署，未做本輪視覺驗證；先前 References 頁已部署。README 與 manifest 已更新。
