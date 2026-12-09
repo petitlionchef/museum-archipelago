@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import * as T from '../dist/vendor/three.module.js';
+import {buildPlayfulSea} from '../dist/map/playful-sea.js';
+const scene=new T.Scene(),lighthouse=new T.Group();scene.add(lighthouse);lighthouse.scale.setScalar(1.2);
+const mesh=(geometry,color,x,y,z,parent)=>{const m=new T.Mesh(geometry,new T.MeshStandardMaterial({color,emissive:0,flatShading:true}));m.position.set(x,y,z);parent.add(m);return m;};
+const box=(x,y,z,w,h,d,c,p)=>mesh(new T.BoxGeometry(w,h,d),c,x,y,z,p);
+const lamp=box(0,2.3,0,.5,.4,.5,0xf3dfaa,lighthouse);lamp.name='Lighthouse lantern';
+const sea=buildPlayfulSea({T,scene,mesh,box,lighthouse,geo:(_,fn)=>fn()});
+assert.equal(sea.roots.length,69,'Only 66 streaks and three light roots remain');
+assert.equal(new Set(sea.roots.slice(0,66).map(m=>m.material)).size,6);
+assert(!scene.getObjectByName('Whale surface'));
+const snapshot=()=>sea.roots.map(o=>({position:o.position.toArray(),rotation:o.rotation.toArray(),scale:o.scale.toArray(),opacity:o.material?.opacity}));
+sea.update(2);const frozen=snapshot();sea.update(2,{paused:true});assert.deepEqual(snapshot(),frozen);assert.equal(lamp.material.emissiveIntensity,.8);
+sea.update(2,{reduced:true});assert.equal(sea.roots.at(-2).rotation.y,0);assert.equal(lamp.material.emissiveIntensity,.8);
+sea.roots.forEach(root=>root.traverse(m=>{if(m.isMesh)assert.equal(m.castShadow,false);}));
+console.log('Sea checks passed: whale removed, shared wave materials preserved, pause and reduced motion, and no decorative shadows.');

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>船的模型 · Museum Archipelago</title>
+ <link rel="stylesheet" href="study.css">
+ <style>
+ body{min-height:100svh;background:#eeebdf}
+ main.boat{display:block;width:min(960px,94vw);margin:28px auto}
+ .boat-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+ .boat-heading h1{font:500 clamp(28px,5vw,45px)/1.15 Georgia,serif;margin:0}
+ .boat-heading p{margin:6px 0 0;color:#50645f;font-size:13px}
+ .boat-view{height:clamp(285px,65vw,600px);position:relative;background:linear-gradient(135deg,#d1d4cf,#dce0d9 55%,#d0d5cf);border-radius:19px;overflow:hidden}
+ .boat-view img{width:100%;height:100%;object-fit:contain;display:block;background:#d6d9d5}
+ .boat-view canvas{cursor:grab}
+ .boat-view canvas:active{cursor:grabbing}
+ .boat-controls{display:flex;gap:5px;flex-wrap:wrap}
+ .boat-links{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin:14px 0;font-size:13px}
+ .boat-links a{color:#31594e}
+ .boat-links p{margin:0;color:#50645f}
+ </style>
+</head>
+<body>
+ <header><div class="mark">m<span>·</span>a</div><a href="./">Museum Archipelago</a></header>
+ <main class="boat">
+  <div class="boat-heading">
+   <div><h1>博物館群島的船</h1><p>霧面青綠船身、木座板和單槳</p></div>
+   <div class="boat-controls" aria-label="預覽方式">
+    <button type="button" id="render" aria-pressed="true">渲染圖</button>
+    <button type="button" id="rotate" aria-pressed="false">旋轉 3D</button>
+   </div>
+  </div>
+  <section class="boat-view" aria-label="船的模型預覽">
+   <img id="still" src="boat-preview.webp" width="1100" height="880" alt="青綠色木船斜俯視圖，可看到船沿、兩張木座板、木底板和船槳">
+   <canvas id="boat" hidden tabindex="0" aria-label="可旋轉的船模型。拖曳或用方向鍵改變角度。"></canvas>
+  </section>
+  <div class="boat-links">
+   <a href="boat-preview.webp">直接開啟渲染圖 ↗</a>
+   <p id="boat-status" role="status"></p>
+  </div>
+ </main>
+ <script type="module" src="boat.js"></script>
+</body>
+</html>

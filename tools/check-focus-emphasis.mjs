@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import * as T from '../dist/vendor/three.module.js';
+import {createFade,applyFade} from '../dist/map/focus-emphasis.js';
+const shared=new T.MeshStandardMaterial({color:0x528d86}),geometry=new T.BoxGeometry();
+const a=new T.Group(),b=new T.Group();a.add(new T.Mesh(geometry,shared));b.add(new T.Mesh(geometry,shared));
+const first=createFade([a]),second=createFade([b]);applyFade(first,.12);
+assert.equal(a.children[0].material.opacity,.12);assert.equal(b.children[0].material.opacity,1);assert.equal(shared.opacity,1);
+assert.equal(a.children[0].material.depthWrite,false);assert.equal(a.children[0].material.transparent,true);
+applyFade(first,0);assert.equal(a.children[0].material.opacity,0);
+applyFade(first,1);assert.equal(a.children[0].material.opacity,1);assert.equal(a.children[0].material.depthWrite,true);assert.equal(a.children[0].material.transparent,false);
+applyFade(second,.22);assert.equal(b.children[0].material.opacity,.22);assert.equal(a.children[0].material.opacity,1);
+console.log('Focus materials stay independent, preserve the selected model, and fully restore opacity and depth on close.');
