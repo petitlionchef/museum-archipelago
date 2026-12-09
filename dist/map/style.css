@@ -396,3 +396,11 @@ body.motion-paused #about.guide-focus{animation:none}
 .guided-reading .page-next,.guided-reading .route-actions{display:none}
 .guided-reading-next{position:sticky;bottom:-30px;padding:16px 0 8px;margin-top:30px;background:linear-gradient(#fcfbf400,var(--paper) 18%);z-index:2}
 .guided-reading-next button{display:block;width:100%;font-size:16px;padding:15px 20px}
+
+/* Whole-site source list */
+.website-source-group{margin-top:32px}
+.website-source-group h4{font-size:18px;margin-bottom:16px}
+.website-source-page{padding:0 0 20px;margin-bottom:20px;border-bottom:1px solid #ccd7cc}
+.website-source-page p,.academic-references p{overflow-wrap:anywhere}
+.website-source-page summary{font-size:14px;cursor:pointer}
+.website-source-page .source-links{margin-top:12px}

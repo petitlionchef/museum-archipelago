@@ -13,7 +13,7 @@ let pending=[];
 globalThis.document={querySelector:el,querySelectorAll:()=>[],body:new Element(),activeElement:new Element(),createElement:()=>{const e=new Element();e.querySelector=()=>new Element();return e;}};
 globalThis.addEventListener=()=>{};globalThis.requestAnimationFrame=f=>pending.push(f);
 const ui=initializeUI({state:{},onSelect(){},onClose(){},onGuide(){},onDock(){}}),panel=el('#panel');
-const targets=['start','findings','discussion','across','about','researcher',...images.flatMap(i=>['image:'+i.id,'image:'+i.id+':complete',...routes.find(r=>r.id===i.id).entries.map((_,n)=>`route:${i.id}:${n}`)]),...materials.map(c=>'material:'+c.id),...categoryIndex.map(c=>'category:'+c.id),...[1,2,3,4,5].flatMap(i=>['island:'+i,'archive:'+i]),...Object.keys(records).map(id=>'record:'+id)];
+const targets=['references','start','findings','discussion','across','about','researcher',...images.flatMap(i=>['image:'+i.id,'image:'+i.id+':complete',...routes.find(r=>r.id===i.id).entries.map((_,n)=>`route:${i.id}:${n}`)]),...materials.map(c=>'material:'+c.id),...categoryIndex.map(c=>'category:'+c.id),...[1,2,3,4,5].flatMap(i=>['island:'+i,'archive:'+i]),...Object.keys(records).map(id=>'record:'+id)];
 function flush(){const frames=pending;pending=[];frames.forEach(f=>f());}
 for(const target of targets){panel.scrollTop=1200;ui.open(target);assert.equal(panel.scrollTop,0,target+' initial');panel.scrollTop=37;flush();assert.equal(panel.scrollTop,0,target+' next frame');}
 ui.open('discussion');flush();panel.scrollTop=900;ui.open('findings');flush();panel.scrollTop=400;
